@@ -1,0 +1,1610 @@
+@import "../css_old/normalize";
+@import "../css_old/reset";
+@import "../css_old/simpleAnime.css";
+@import "../css_old/simple-slide.css";
+
+//CRIANDO OS MIXINS RESPONSIVEIS
+@mixin tablet {
+  @media only screen and (min-width: 788px) and (max-width: 1194px) {
+    @content;
+  }
+}
+
+@mixin smartphone {
+  @media only screen and (max-width: 787px) {
+    @content;
+  }
+}
+
+@mixin smartphonePercent {
+  @media only screen and (max-width: 787px) {
+    @content;
+  }
+}
+
+//CRIANDO OS GRIDS
+
+//GRID EM PORCENTAGEM
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.containerPercent {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0px;
+  position: relative;
+}
+
+.containerPercent:after,
+.containerPercent:before {
+  content: " ";
+  display: table;
+}
+
+.containerPercent:after {
+  clear: both;
+}
+
+.grid-percent-1,
+.grid-percent-2,
+.grid-percent-3,
+.grid-percent-4,
+.grid-percent-5,
+.grid-percent-6,
+.grid-percent-7,
+.grid-percent-8,
+.grid-percent-9,
+.grid-percent-10,
+.grid-percent-1-3 {
+  float: left;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+$container: 100%;
+$gutter: 2%;
+$colunas: 10;
+
+@for $i from 1 through $colunas {
+  $width: $container / $colunas * $i - $gutter;
+
+  .grid-percent-#{$i} {
+    width: $width;
+  }
+}
+
+$container: 100%;
+
+@include smartphonePercent {
+  .container {
+    width: 100%;
+  }
+
+  @for $i from 1 through $colunas {
+    .grid-percent-#{$i} {
+      width: 97%;
+      float: none;
+      margin: 0;
+    }
+  }
+}
+
+//GRID EM PX
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 960px;
+  margin: 40px auto;
+  padding: 0px;
+  position: relative;
+}
+
+.container:after,
+.container:before {
+  content: " ";
+  display: table;
+}
+
+.container:after {
+  clear: both;
+}
+
+.grid-1,
+.grid-2,
+.grid-3,
+.grid-4,
+.grid-5,
+.grid-6,
+.grid-7,
+.grid-8,
+.grid-9,
+.grid-10,
+.grid-11,
+.grid-12,
+.grid-13,
+.grid-14,
+.grid-15,
+.grid-16,
+.grid-1-3 {
+  float: left;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+$container: 960px;
+$gutter: 30px;
+$colunas: 16;
+
+@for $i from 1 through $colunas {
+  $width: $container / $colunas * $i - $gutter;
+
+  .grid-#{$i} {
+    width: $width;
+  }
+}
+
+.grid-1-3 {
+  width: 290px;
+  margin-bottom: 50px;
+}
+
+//TABLET
+$container: 768px;
+
+@include tablet {
+  .container {
+    width: 768px;
+  }
+
+  @for $i from 1 through $colunas {
+    $width: $container / $colunas * $i - $gutter;
+
+    .grid-#{$i} {
+      width: $width;
+    }
+  }
+}
+
+//SMARTPHONE
+$container: 300px;
+
+@include smartphone {
+  .container {
+    width: 300px;
+  }
+
+  @for $i from 1 through $colunas {
+    .grid-#{$i} {
+      width: 300px;
+      float: none;
+      display: inline;
+    }
+  }
+}
+
+//SUBTITULO
+h2 {
+  text-align: center;
+  margin: 20px 0 40px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 180px;
+    height: 2px;
+    background: #000000;
+    margin: 4px auto;
+
+    @include smartphone {
+      width: 140px;
+    }
+  }
+
+  @include smartphone {
+    font-size: 20px;
+  }
+}
+
+//HOME
+//CABEÇALHO E MENU
+
+body {
+  font-family: "Questrial", sans-serif;
+  background: #f2f2f2;
+}
+
+a {
+  text-decoration: none;
+  color: #000000;
+}
+
+li {
+  list-style-type: none;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #fff;
+  padding: 0;
+  z-index: 10;
+
+  @include smartphonePercent {
+    position: relative;
+  }
+}
+
+.logo {
+  img {
+    width: 40%;
+
+    @include smartphonePercent {
+      width: 43%;
+      position: relative;
+      bottom: 140px;
+      left: 115px;
+      margin-bottom: -75px;
+    }
+  }
+}
+
+.menuEsquerda {
+  li {
+    display: inline-block;
+    margin-left: 25px;
+    margin-top: 50px;
+
+    a {
+      font-size: 12px;
+      font-family: "Montserrat", sans-serif;
+      text-transform: uppercase;
+      color: #3bafbf;
+      font-weight: 700;
+
+      &:hover {
+        color: #d1ae6c;
+      }
+    }
+
+    @include smartphonePercent {
+      margin: 0px 20px 5px 25px;
+    }
+  }
+
+  @include smartphonePercent {
+    margin-top: 90px;
+    text-align: justify;
+  }
+}
+
+.subMenu {
+  display: none;
+  position: absolute;
+  margin-bottom: 20px;
+  padding-top: 20px;
+  z-index: 1;
+  width: 170px;
+  left: 115px;
+  background-color: lighten($color: #34898e, $amount: 60%);
+  border-radius: 5px;
+
+  a {
+    display: block;
+    margin: 10px;
+    color: #3bafbf;
+    padding-bottom: 10px;
+
+    &:hover {
+      color: #d1ae6c;
+    }
+  }
+
+  @include smartphone {
+    display: none;
+  }
+}
+
+.especialidadesHover {
+  display: inline-block;
+  margin-left: -10px;
+
+  button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: #fff;
+    font-size: 11px;
+    font-family: "Montserrat", sans-serif;
+    text-transform: uppercase;
+    color: #3bafbf;
+    font-weight: 700;
+    margin-left: 10px;
+
+    &:hover {
+      color: #d1ae6c;
+    }
+  }
+
+  @include smartphone {
+    // margin-right: -6px
+  }
+}
+
+.especialidadesHover:hover .subMenu {
+  display: block;
+
+  @include smartphone {
+    display: none;
+  }
+}
+
+.menuDireita {
+  li {
+    display: inline-block;
+    margin-left: 25px;
+
+    a {
+      margin-top: 50px;
+      display: inline-block;
+      margin-left: 18px;
+      font-size: 12px;
+      font-family: "Montserrat", sans-serif;
+      text-transform: uppercase;
+      color: #3bafbf;
+      font-weight: 700;
+      display: inline-block;
+      margin-left: 10px;
+
+      &:hover {
+        color: #d1ae6c;
+      }
+
+      @include smartphone {
+        margin-top: -10px;
+      }
+    }
+
+    @include smartphone {
+      position: relative;
+      top: -20px;
+      left: 15px;
+      margin-left: 0;
+
+      &:last-child {
+        top: -45px;
+        left: 165px;
+      }
+    }
+  }
+}
+
+.carrossel {
+  //margin-top: 125px;
+
+  img {
+    //height: 440px;
+    width: 100%;
+  }
+
+  @media screen and (min-width: 1100px) and (max-width: 1199px) {
+    margin-top: 105px;
+  }
+
+  @media screen and (min-width: 1200px) and (max-width: 1299px) {
+    margin-top: 115px;
+  }
+
+  @media screen and (min-width: 1300px) and (max-width: 1399px) {
+    margin-top: 125px;
+  }
+
+  @media screen and (min-width: 1400px) and (max-width: 1499px) {
+    margin-top: 135px;
+  }
+
+  @media screen and (min-width: 1500px) and (max-width: 1599px) {
+    margin-top: 145px;
+  }
+
+  @media screen and (min-width: 1600px) and (max-width: 1699px) {
+    margin-top: 155px;
+  }
+
+  @media screen and (min-width: 1700px) and (max-width: 1799px) {
+    margin-top: 165px;
+  }
+
+  @media screen and (min-width: 1800px) and (max-width: 1899px) {
+    margin-top: 175px;
+  }
+
+  @media screen and (min-width: 1900px) {
+    margin-top: 185px;
+  }
+}
+
+//BANNER
+// .banner {
+//   background: url("../img/capa.jpg");
+//   width: 100%;
+//   height: 600px;
+
+//   p {
+//     font-size: 24px;
+//     font-family: "Quicksand", sans-serif;
+//     line-height: 1.5;
+//     text-align: end;
+//     padding-top: 290px;
+//     padding-left: 230px;
+//     width: 990px;
+//     color: #fff;
+
+//     &::after {
+//       content: "";
+//       display: block;
+//       width: 220px;
+//       height: 2px;
+//       background: #fff;
+//       margin: 5px 0 0 540px;
+//     }
+
+//     @include smartphone {
+//       font-size: 16px;
+//       text-align: right;
+//       padding-top: 60px;
+//       padding-left: 40px;
+//       width: 350px;
+
+//       &::after {
+//         content: "";
+//         display: block;
+//         width: 170px;
+//         height: 1px;
+//         background: #fff;
+//         margin: 10px 0px 0px 140px;
+//       }
+//     }
+//   }
+
+//   @include smartphone {
+//     width: 100%;
+//     height: 300px;
+//   }
+// }
+
+//COMO TRABALHAMOS
+.trabalhamos {
+  h2 {
+    &::after {
+      width: 270px;
+
+      @include smartphone {
+        width: 230px;
+      }
+    }
+  }
+
+  div {
+    img {
+      width: 15%;
+
+      @include smartphone {
+        margin-left: -15px;
+      }
+    }
+
+    h3 {
+      margin: 10px 0;
+      font-size: 20px;
+      font-weight: 700;
+
+      @include smartphone {
+        margin: 15px 15px;
+        display: inline-block;
+        position: absolute;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 70px;
+
+      @include smartphone {
+        margin-bottom: 40px;
+      }
+    }
+  }
+}
+
+//NOSSA MISSÃO
+.missao {
+  h2 {
+    color: #000;
+    margin-top: -40px;
+
+    &::after {
+      background: #000;
+      width: 200px;
+    }
+
+    @include smartphone {
+      margin-top: 40px;
+    }
+  }
+
+  p {
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 30px;
+    color: #000;
+
+    @include smartphone {
+      padding-bottom: 10px;
+    }
+  }
+
+  @include smartphone {
+    height: 430px;
+  }
+}
+
+//TRATAMENTOS
+.tratamentoIntro {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  text-align: center;
+
+  @include smartphone {
+    margin-bottom: 0;
+    font-size: 20px;
+  }
+}
+
+.tratamentoTitulo {
+  h3 {
+    text-transform: uppercase;
+    font-size: 18px;
+    text-align: start;
+    display: inline-block;
+    margin-bottom: 40px;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 140px;
+      height: 2px;
+      background: #000000;
+    }
+  }
+}
+
+.buttonExpandir {
+  width: 30px;
+  float: right;
+  cursor: pointer;
+  display: inline-block;
+
+  @include smartphone {
+    margin-left: 0px;
+    margin-top: -5px;
+  }
+}
+
+#imageExpandir {
+  width: 14px;
+  margin-left: 460px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.tratamentoTexto {
+  display: none;
+  margin-left: 5px;
+  font-size: 16px;
+  text-align: justify;
+
+  a {
+    display: block;
+    margin: 0px auto;
+    padding: 10px 0px;
+    color: #fff;
+    background: #34898e;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    width: 120px;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+  }
+}
+
+.botaoVerMais {
+  border: 2px solid #34898e;
+  border-radius: 5px;
+  padding: 8px 25px;
+  background-color: #fff;
+  margin-top: 140px;
+  margin-left: -65px;
+
+  &:hover {
+    background-color: lighten($color: #34898e, $amount: 50%);
+  }
+
+  @include smartphone {
+    margin-left: 32%;
+    margin-top: 30px;
+  }
+}
+
+//MENU ESPECIALIDADES
+
+.menu_especialidades {
+  height: 180px;
+  border-radius: 10px;
+
+  li {
+    display: inline-block;
+    margin: 20px 25px 0;
+    cursor: pointer;
+    height: 100px;
+    width: 100px;
+    background: #fff;
+    border-radius: 50%;
+    border-bottom: outset;
+
+    img {
+      width: 70px;
+      margin: 10px 15px;
+    }
+
+    h1 {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    &:first-child {
+      margin: 0px 25px 0 50px;
+
+      @include smartphone {
+        margin: 20px 20px 0;
+      }
+    }
+
+    &:hover {
+      background-color: #34898e;
+      -webkit-transform: scale(1.2);
+      -ms-transform: scale(1.2);
+      transform: scale(1.2);
+    }
+
+    @include smartphone {
+      margin: 20px 20px 0;
+    }
+  }
+
+  @include smartphone {
+    height: 430px;
+  }
+}
+
+//DEPOIMENTOS
+.depoimento {
+  background-color: #34898e;
+  height: 680px;
+
+  h2 {
+    color: #fff;
+    margin: 40px auto;
+
+    &::after {
+      background-color: #fff;
+    }
+
+    @include smartphone {
+      margin: 40px auto 10px;
+    }
+  }
+
+  li {
+    img {
+      width: 65%;
+      margin: 0 auto 10px;
+      display: block;
+
+      @include smartphone {
+        width: 50%;
+      }
+    }
+
+    p {
+      color: #fff;
+    }
+  }
+
+  @include smartphone {
+    height: 1450px;
+  }
+}
+
+//VIDEO
+.youtube {
+  height: 510px;
+
+  h2 {
+    color: #000;
+    margin: 20px 0;
+
+    &::after {
+      background: #000;
+      width: 350px;
+
+      @include smartphone {
+        width: 260px;
+      }
+    }
+
+    @include smartphone {
+      margin-top: 10px;
+    }
+  }
+
+  iframe {
+    display: block;
+    margin: 0 auto 30px;
+
+    @include smartphone {
+      width: 98%;
+      margin: 10px 0;
+    }
+  }
+
+  @include smartphone {
+    height: 460px;
+  }
+}
+
+//WHATSAPP
+.whatsapp {
+  position: fixed;
+  right: 100px;
+  bottom: 50px;
+  width: 7%;
+  z-index: 10;
+
+  @include tablet {
+    right: 10px;
+    width: 8%;
+  }
+
+  @include smartphone {
+    right: 1px;
+    width: 20%;
+    z-index: 1;
+  }
+}
+
+//BARLEFT
+.bar_left {
+  position: fixed;
+  top: 40%;
+  z-index: 10;
+
+  img {
+    width: 50px;
+    height: 50px;
+    display: block;
+
+    @include smartphone {
+      width: 35px;
+      height: 35px;
+    }
+  }
+}
+
+//RODAPÉ
+footer {
+  background: #fff;
+}
+
+.containerPercent {
+  div {
+    a {
+      width: 100%;
+
+      img {
+        margin-top: 15px;
+        margin-left: 230px;
+        width: 45%;
+
+        @include smartphone {
+          margin-left: 100px;
+          width: 50%;
+        }
+      }
+    }
+
+    .atendimento {
+      margin-left: 250px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      color: #3bafbf;
+
+      ul {
+        li {
+          img {
+            width: 4%;
+            margin-left: 5px;
+            margin-right: 10px;
+            margin-bottom: -3px;
+
+            @include smartphone {
+              width: 8%;
+            }
+          }
+        }
+
+        &:last-of-type {
+          margin: 0 5px;
+        }
+      }
+
+      @include smartphone {
+        margin-left: 10px;
+      }
+    }
+  }
+}
+
+.footerInfos {
+  h4 {
+    font-size: 20px;
+    margin-top: 35px;
+    color: #34898e;
+
+    @include smartphone {
+      font-size: 18px;
+      margin-top: 0px;
+    }
+  }
+
+  ul {
+    margin-bottom: 15px;
+
+    li {
+      font-size: 16px;
+      color: #3bafbf;
+
+      @include smartphone {
+        font-size: 14px;
+      }
+
+      a {
+        font-size: 16px;
+        color: #3bafbf;
+      }
+
+      img {
+        width: 75%;
+        margin-left: 10px;
+      }
+    }
+
+    .horario {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    @include smartphone {
+      margin: 0 5px;
+    }
+  }
+
+  @include smartphone {
+    margin-left: 10px;
+    margin-top: 20px;
+  }
+}
+
+.grid-percent-3 {
+  @include smartphone {
+    display: none;
+  }
+}
+
+//---------- DEPOIMENTOS ----------
+.backgroundDepoimento {
+  background-color: lighten($color: #34898e, $amount: 50%);
+  margin-top: 171px;
+  margin-bottom: -40px;
+
+  .titulo {
+    // margin-top: 120px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+    background-color: #34898e;
+    padding: 50px 0 30px;
+  }
+
+  @include smartphone {
+    margin-top: 0;
+  }
+
+  @media screen and (min-width: 1100px) and (max-width: 1199px) {
+    margin-top: 105px;
+  }
+
+  @media screen and (min-width: 1200px) and (max-width: 1299px) {
+    margin-top: 115px;
+  }
+
+  @media screen and (min-width: 1300px) and (max-width: 1399px) {
+    margin-top: 125px;
+  }
+
+  @media screen and (min-width: 1400px) and (max-width: 1499px) {
+    margin-top: 135px;
+  }
+
+  @media screen and (min-width: 1500px) and (max-width: 1599px) {
+    margin-top: 145px;
+  }
+
+  @media screen and (min-width: 1600px) and (max-width: 1699px) {
+    margin-top: 155px;
+  }
+
+  @media screen and (min-width: 1700px) and (max-width: 1799px) {
+    margin-top: 165px;
+  }
+
+  @media screen and (min-width: 1800px) and (max-width: 1899px) {
+    margin-top: 175px;
+  }
+
+  @media screen and (min-width: 1900px) {
+    margin-top: 185px;
+  }
+}
+
+.depoimentos {
+  h2 {
+    margin-top: 165px;
+  }
+
+  div {
+    height: 470px;
+
+    img {
+      width: 65%;
+      margin: 0 auto;
+      display: block;
+
+      @include smartphone {
+        width: 50%;
+      }
+    }
+
+    p {
+      @include smartphone {
+        margin-top: 10px;
+        margin-bottom: 20px;
+      }
+    }
+
+    @include smartphone {
+      display: contents;
+    }
+  }
+}
+
+//---------- ESPECIALIDADES ----------
+.especialidadeLista {
+  li {
+    img {
+      width: 80%;
+      border-radius: 50%;
+      height: 240px;
+      margin-left: 30px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    button {
+      display: block;
+      margin: 0px auto;
+      padding: 10px 0px;
+      color: #fff;
+      background: #34898e;
+      margin-top: 20px;
+      width: 120px;
+      text-align: center;
+      border: none;
+      border-radius: 5px;
+
+      a {
+        color: #fff;
+      }
+    }
+  }
+}
+
+.especialidades {
+  p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+
+    &:last-child {
+      margin-bottom: 100px;
+    }
+  }
+
+  img {
+    margin: 0 auto;
+    display: block;
+    border-radius: 10px;
+    width: 100%;
+  }
+
+  ul {
+    li {
+      &::before {
+        content: "\2022";
+        color: #000;
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  h2 {
+    margin-top: 70px !important;
+
+    &:first-child {
+      margin-top: 20px !important;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+//---------- CONTATO ----------
+.formulario {
+  margin-top: 170px;
+  padding: 50px 0;
+
+  form {
+    label {
+      font-size: 16px;
+      color: #000;
+
+      @include smartphone {
+        &:first-of-type {
+          margin-left: -13px;
+        }
+      }
+    }
+
+    input {
+      display: block;
+      margin-bottom: 15px;
+      border: solid 1px #34898e;
+      width: 89%;
+      border-radius: 4px;
+    }
+
+    textarea {
+      border: solid 1px #34898e;
+      width: 89%;
+      border-radius: 4px;
+      resize: none;
+    }
+
+    button {
+      cursor: pointer;
+      display: block;
+      margin: 0px auto;
+      padding: 10px 0px;
+      color: #fff;
+      background: #34898e;
+      margin-top: 20px;
+      width: 120px;
+      text-align: center;
+      border: none;
+      border-radius: 5px;
+    }
+  }
+
+  @include smartphone {
+    margin-top: 0px;
+    padding: 20px 0;
+  }
+}
+
+.nome {
+  @include smartphone {
+    margin-left: -15px;
+  }
+}
+
+.mapa {
+  @include smartphone {
+    width: 115%;
+    height: 420px;
+    margin-left: -22px;
+    margin-top: 30px;
+  }
+}
+
+//---------- ESPECIALIDADE ----------
+.especialidadeLista {
+  margin-top: 30px;
+
+  .imagemEsquerda {
+    margin: 0;
+
+    img {
+      width: 100%;
+
+      @include smartphone {
+        margin-top: 50px;
+      }
+    }
+
+    @include smartphone {
+      margin: 0;
+    }
+  }
+
+  .imagemDireita {
+    margin: 5px 0 10px 455px;
+
+    img {
+      width: 100%;
+
+      @include smartphone {
+        margin-top: 50px;
+      }
+    }
+
+    @include smartphone {
+      margin: 0;
+    }
+  }
+
+  .textoDireita {
+    margin-top: 90px;
+    margin-bottom: 145px;
+    margin-left: 20px;
+
+    p {
+      @include smartphone {
+        margin-top: -25px;
+      }
+    }
+
+    a {
+      display: block;
+      margin: 0px auto;
+      padding: 10px 0px;
+      color: #fff;
+      background: #34898e;
+      margin-top: 20px;
+      width: 120px;
+      text-align: center;
+      border: none;
+      border-radius: 5px;
+    }
+
+    @include smartphone {
+      margin-top: 0;
+      margin-bottom: 0;
+      margin-left: 0;
+    }
+  }
+
+  .textoEsquerda {
+    margin-top: -390px;
+    margin-right: 20px;
+    margin-left: 0px;
+
+    p {
+      @include smartphone {
+        margin-top: -25px;
+      }
+    }
+
+    a {
+      display: block;
+      margin: 0px auto;
+      padding: 10px 0px;
+      color: #fff;
+      background: #34898e;
+      margin-top: 20px;
+      width: 120px;
+      text-align: center;
+      border: none;
+      border-radius: 5px;
+    }
+  }
+
+  @include smartphone {
+    margin-top: 0;
+    margin-right: 0;
+  }
+}
+
+//---------- ARTIGOS ----------
+.blogImagem {
+  margin-top: 20px;
+  width: 280px;
+
+  img {
+    width: 100%;
+    height: 270px;
+    border-radius: 5px;
+  }
+}
+
+.blogTexto {
+  background-color: lighten($color: #d3ad6c, $amount: 10%);
+  margin-top: -50px;
+  margin-left: 50px;
+  position: relative;
+  padding: 5px 0px;
+
+  h4 {
+    font-size: 18px;
+    padding: 5px 15px;
+  }
+
+  p {
+    margin: 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding: 0px 5px;
+    font-size: 14px;
+  }
+
+  a {
+    display: block;
+    text-align: center;
+    margin: 20px 60px;
+    background-color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-size: 12px;
+    padding: 7px 0px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: lighten($color: #d3ad6c, $amount: 25%);
+    }
+  }
+}
+
+//QUEM SOMOS
+.quemSomosTexto {
+  line-height: 1.5;
+}
+
+.antesDepois {
+  margin: 20px 10px;
+
+  &:last-of-type {
+    width: 450px;
+    margin-left: 25%;
+  }
+}
+
+.quemSomos_imagem_lateral {
+  border-radius: 5px;
+  height: 440px;
+}
+
+.quemSomos_imagem_central {
+  border-radius: 5px;
+  height: 205px;
+}
+
+.quemSomos_imagem_central_mod01 {
+  border-radius: 5px;
+  height: 205px;
+  position: absolute;
+  left: 33.5%;
+  top: 59.5%;
+
+  @include smartphone {
+    position: static;
+  }
+}
+
+.quemSomos_imagem_central_mod02 {
+  border-radius: 5px;
+  height: 205px;
+  position: absolute;
+  left: 33.5%;
+  top: 79.3%;
+
+  @include smartphone {
+    position: static;
+  }
+}
+
+//DATA ANIME
+.js [data-anime] {
+  opacity: 0;
+}
+
+.js .fadeInDown {
+  transform: translate3d(0, -50px, 0);
+}
+
+.js .fadeInRight {
+  transform: translate3d(-50px, 0, 0);
+}
+
+.js .anime {
+  opacity: 1;
+  transform: none;
+  transition: opacity 800ms, transform 800ms;
+}
+
+//DATA SCROLL
+[data-scroll] {
+  opacity: 0;
+  transition: 0.2s;
+}
+
+[data-scroll="left"] {
+  transform: translate3d(-50px, 0px, 0px);
+}
+
+[data-scroll="right"] {
+  transform: translate3d(50px, 0px, 0px);
+}
+
+[data-scroll].animate {
+  opacity: 1;
+  transform: translate3d(0px, 0px, 0px);
+  transition: 0.2s;
+}
+
+//ARTIGO TESTE
+.lista {
+  div {
+    margin: 0 10px;
+
+    @include smartphone {
+      margin: 0px 10px 0 5px;
+    }
+  }
+}
+
+//SLICK
+/* Slider */
+
+.slick-slider {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -ms-touch-action: pan-y;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slick-list {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  margin: 0;
+  padding: 0;
+
+  &:focus {
+    outline: none;
+  }
+
+  &.dragging {
+    cursor: pointer;
+    cursor: hand;
+  }
+}
+
+.slick-slider .slick-track,
+.slick-slider .slick-list {
+  -webkit-transform: translate3d(0, 0, 0);
+  -moz-transform: translate3d(0, 0, 0);
+  -ms-transform: translate3d(0, 0, 0);
+  -o-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.slick-track {
+  position: relative;
+  left: 0;
+  top: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+
+  &:before,
+  &:after {
+    content: "";
+    display: table;
+  }
+
+  &:after {
+    clear: both;
+  }
+
+  .slick-loading & {
+    visibility: hidden;
+  }
+}
+
+.slick-slide {
+  float: left;
+  height: 100%;
+  min-height: 1px;
+
+  [dir="rtl"] & {
+    float: right;
+  }
+
+  img {
+    display: block;
+    height: 240px;
+    width: 240px;
+    border-radius: 10px;
+
+    @include smartphone {
+      width: 100%;
+      height: 240px;
+    }
+  }
+
+  h2 {
+    width: 240px;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  p {
+    width: 240px;
+    text-align: justify;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  button {
+    display: block;
+    margin: 0px auto;
+    padding: 10px 0px;
+    color: #fff;
+    background: #34898e;
+    margin-top: 20px;
+    width: 120px;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+
+    a {
+      color: #fff;
+    }
+  }
+
+  &.slick-loading img {
+    display: none;
+  }
+
+  display: none;
+
+  &.dragging img {
+    pointer-events: none;
+  }
+
+  .slick-initialized & {
+    display: block;
+  }
+
+  .slick-loading & {
+    visibility: hidden;
+  }
+
+  .slick-vertical & {
+    display: block;
+    height: auto;
+    border: 1px solid transparent;
+  }
+}
+
+.slick-arrow.slick-hidden {
+  display: none;
+}
+
+//BOTÃO PREV E NEXT
+.arrow {
+  display: inline-block;
+  margin: 30px 10px;
+  width: 50px;
+  height: 60px;
+  position: relative;
+  background-repeat: no-repeat;
+  /* background-size: 70% auto; */
+  /* background-position: center; */
+  cursor: pointer;
+  /* vertical-align: middle; */
+  top: -415px;
+
+  @include smartphone {
+    top: -390px;
+  }
+}
+
+#arrow-prev {
+  background-image: url("../img/arrow_prev.svg");
+  left: -1%;
+
+  @include smartphone {
+    left: -9%;
+  }
+}
+
+#arrow-next {
+  background-image: url("../img/arrow_next.svg");
+  left: 88%;
+
+  @include smartphone {
+    left: 67%;
+  }
+}
